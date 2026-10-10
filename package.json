@@ -1,0 +1,26 @@
+{
+  "name": "nava",
+  "private": true,
+  "workspaces": {
+    "packages": [
+      "packages/*"
+    ],
+    "nohoist": [
+      "api/**"
+    ]
+  },
+  "scripts": {
+    "build:domain": "yarn workspace @nava/domain build",
+    "dev:domain": "yarn workspace @nava/domain dev",
+    "dev:api": "yarn workspace api start:dev",
+    "dev:web": "yarn workspace web dev",
+    "dev": "yarn build:domain && concurrently -n domain,api,web \"yarn dev:domain\" \"yarn dev:api\" \"yarn dev:web\"",
+    "build": "yarn build:domain && yarn workspace api build && yarn workspace web build",
+    "start:prod": "concurrently -n api,web \"yarn workspace api start:prod\" \"yarn workspace web start\"",
+    "test": "yarn workspace @nava/domain test && yarn workspace api test",
+    "infra": "docker compose --env-file .env -f infrastructure/docker-compose.yml up -d"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
