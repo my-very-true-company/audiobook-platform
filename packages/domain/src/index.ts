@@ -20,6 +20,7 @@ export * from './casting/selection';
 export * from './editions/edition';
 export * from './production/episode';
 export * from './media/audio';
+export * from './media/image';
 
 export * from './commerce/purchase';
 export * from './commerce/entitlement';

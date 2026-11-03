@@ -149,6 +149,48 @@ button:disabled {
   cursor: not-allowed;
 }
 
+th,
+td {
+  vertical-align: middle;
+}
+
+/* Admin card-row tables: separate collapse is required for row gaps */
+.admin-table table {
+  width: 100%;
+  min-width: 720px;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0 0.75rem;
+  text-align: center;
+}
+
+.admin-table th,
+.admin-table td {
+  text-align: center;
+}
+
+/* Compact form controls inside the admin panel only */
+.admin-dense :where(
+  input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='hidden']):not([type='range']):not([type='button']):not([type='submit']):not([type='reset']),
+  select
+) {
+  height: 2.25rem;
+  min-height: 2.25rem;
+  padding-block: 0;
+  padding-inline: 0.75rem;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.admin-dense :where(textarea) {
+  min-height: 5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
 ::selection {
   background: var(--color-accent-soft);
 }

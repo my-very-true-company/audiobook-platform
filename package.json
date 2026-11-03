@@ -18,7 +18,10 @@
     "build": "yarn build:domain && yarn workspace api build && yarn workspace web build",
     "start:prod": "concurrently -n api,web \"yarn workspace api start:prod\" \"yarn workspace web start\"",
     "test": "yarn workspace @nava/domain test && yarn workspace api test",
-    "infra": "docker compose --env-file .env -f infrastructure/docker-compose.yml up -d"
+    "infra": "docker compose --env-file .env -f infrastructure/docker-compose.yml up -d",
+    "infra:down": "docker compose --env-file .env -f infrastructure/docker-compose.yml down",
+    "minio": "docker compose --env-file .env -f infrastructure/docker-compose.yml up -d minio",
+    "minio:logs": "docker logs -f nava-minio"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"
